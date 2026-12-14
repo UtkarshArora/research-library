@@ -1,41 +1,30 @@
-# Research Library (SvelteKit)
+# Research Library
 
-A lean SvelteKit project built for the portfolio/job-description prompt: nested research collections, paper-level tag filtering, and inline annotations.
+A SvelteKit app for organizing research papers: nested collections, tag filtering, and inline notes on each paper.
 
-## Why this project is interview-strong
+<!-- Add a screenshot here -->
 
-- Uses SvelteKit file-based routing for collection and sub-collection pages.
-- Uses Svelte stores (`writable`, `derived`) for annotation and tag state.
-- Uses page `load` functions for route-level data fetching.
-- Uses Svelte transitions (`fade`, `fly`, `slide`) for micro-interactions.
-- Includes a small Svelte-native test layer: Vitest + Svelte Testing Library.
+## Features
 
-## Routes
+- **Nested collections:** browse a collection tree, open a collection, then drill into a sub-collection. Each level is its own route.
+- **Tag filtering:** pick one or more tags to narrow the papers shown.
+- **Inline annotations:** add and delete notes on a paper, with a running note count.
+- Small Svelte transitions: collections fade in, paper cards fly in, and the notes section slides open.
 
-- `/` → top-level collection tree + global tag chips
-- `/collections/[collectionId]` → selected collection, child collections, and papers
-- `/collections/[collectionId]/[subCollectionId]` → papers scoped to one sub-collection
+## How it's built
 
-## State design
+- **Routing:** SvelteKit file-based routes. Each page has a server `load` function that fetches its data.
+  - `/` shows the collection tree and all tags
+  - `/collections/[collectionId]` shows a collection, its child collections and its papers
+  - `/collections/[collectionId]/[subCollectionId]` shows the papers in one sub-collection
+- **State:** Svelte stores. `tagStore.ts` holds the selected tags, and `annotationStore.ts` holds notes with a derived note count.
+- **Data:** a small mock dataset in `src/lib/data/mock.ts`, served through `src/lib/server/researchRepo.ts`. Swapping in a real database only means changing that file.
+- **Tests:** component tests with Vitest and Svelte Testing Library for the tag filter, the paper card and the collection tree.
 
-- `src/lib/stores/tagStore.ts` handles selected tags and filter toggles.
-- `src/lib/stores/annotationStore.ts` handles note creation/deletion and aggregate note count.
-
-## Run locally
+## Run it
 
 ```bash
 npm install
 npm run dev
-```
-
-## Test
-
-```bash
 npm run test
 ```
-
-Included tests (component-focused):
-
-- `TagFilter.test.ts`
-- `PaperCard.test.ts`
-- `CollectionTree.test.ts`
